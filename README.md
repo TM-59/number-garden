@@ -2,15 +2,55 @@
 
 Algebra and number theory in C11: primes, finite fields, groups and elliptic curves, each theorem checked numerically.
 
-Plain C11 with only `libm`. Every theorem the code relies on is stated in the theory handbook (`docs/theory`) with a figure, the function that implements it and the test that checks it numerically.
+Plain C11 with only `libm`. Every theorem the code relies on is stated in the theory handbook ([docs/theory](docs/theory/README.md)) with its assumptions, a proof outline or a reference, a figure, the function that implements it and the test that checks it numerically.
 
-## Status
+## Models
 
-Work in progress. The first model and the theory handbook skeleton come in M1.
+### The prime number theorem
+
+The number $\pi(x)$ of primes up to $x$ is counted exactly by a sieve of Eratosthenes on the odd numbers up to $x = 10^8$ (one bit per number, about 6 MB) and compared with the logarithmic integral $\mathrm{li}(x)$, evaluated by Ramanujan's series. The prime number theorem says $\pi(x)/\mathrm{li}(x) \to 1$; the checks also cover the standard tables and the explicit bounds of Rosser and Schoenfeld at every prime up to $x = 10^8$ ([src/primes.c](src/primes.c), theory in [docs/theory/01-prime-number-theorem.md](docs/theory/01-prime-number-theorem.md)).
+
+![The two ratios of the prime number theorem](docs/theory/figures/ratio.svg)
+
+![The prime-counting function up to 100](docs/theory/figures/staircase.svg)
+
+What `make test` compares with theory (measured on the current code):
+
+| $x$ | $\pi(x)$ (sieve = table) | $\mathrm{li}(x)$ | $\mathrm{li}(x) - \pi(x)$ (table) | $\pi(x)/\mathrm{li}(x)$ | $\pi(x)\ln x / x$ |
+|---|---|---|---|---|---|
+| 10 | 4 | 6.1656 | 2.1656 (2) | 0.648760919 | 0.921034037 |
+| 100 | 25 | 30.1261 | 5.1261 (5) | 0.829844072 | 1.151292546 |
+| 1000 | 168 | 177.6097 | 9.6097 (10) | 0.945894508 | 1.160502887 |
+| 10⁴ | 1229 | 1246.1372 | 17.1372 (17) | 0.986247730 | 1.131950832 |
+| 10⁵ | 9592 | 9629.8090 | 37.8090 (38) | 0.996073754 | 1.104319811 |
+| 10⁶ | 78498 | 78627.5492 | 129.5492 (130) | 0.998352369 | 1.084489948 |
+| 10⁷ | 664579 | 664918.4050 | 339.4050 (339) | 0.999489554 | 1.071174789 |
+| 10⁸ | 5761455 | 5762209.3754 | 754.3754 (754) | 0.999869082 | 1.061299232 |
+
+| Check | Measured | Theory | Tolerance |
+|---|---|---|---|
+| $\pi(x)$ at the powers of ten, and for every $x \le 10^4$ by trial division | equal | the table | exact |
+| $\mathrm{li}(x)$ against an independent quadrature, $x = 2, 10, \dots, 10^8$ | largest relative error $3.8 \times 10^{-15}$ | the same integral | $1 \times 10^{-10}$ |
+| $\lvert 1 - \pi(x)/\mathrm{li}(x) \rvert$ at $x = 10^8$ | $1.31 \times 10^{-4}$, smaller at every power of ten | tends to 0 | $\le 2 \times 10^{-4}$ |
+| $x/\ln x < \pi(x) < 1.25506\, x/\ln x$, $\pi(x) < \mathrm{li}(x)$ and Schoenfeld's $\mathrm{li}(x) - \pi(x) < \sqrt{x}\ln x / (8\pi)$ | hold at all 5761455 primes; tightest $\pi(x)\ln x/x = 1.2550587$ at 113 and gap/bound = 0.98 just below 2659 | Rosser and Schoenfeld | strict |
+
+$\mathrm{li}(x)$ is the far better approximation: at $x = 10^8$ it is off by 754, while $x/\ln x$ is off by about 6 %.
+
+## Running
+
+```sh
+make               # build the tests and the figure generator
+make test          # the models against theory (about a second: the sieve runs to 10^8)
+make check         # build, tests and the theory handbook check
+make theory-figs   # regenerate docs/theory/figures and values.md
+make theory-check  # docs/theory against the code
+```
+
+Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard library only).
 
 ## Planned models
 
-Algebra and number theory: Prime number theorem, Fermat's little theorem and Miller–Rabin, Chinese remainder theorem, Quadratic reciprocity, Finite fields GF(p^n), Group actions and Burnside's lemma, Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
+Algebra and number theory: Fermat's little theorem and Miller–Rabin, Chinese remainder theorem, Quadratic reciprocity, Finite fields GF(p^n), Group actions and Burnside's lemma, Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
 
 ## License
 

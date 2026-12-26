@@ -1,0 +1,22 @@
+# Measured values
+
+Written by `make theory-figs` (tests/theory_figs.c); do not edit by hand.
+
+Primes counted by the sieve up to 10^8; li(x) by Ramanujan's series.
+
+| Figure | Point | Value |
+|---|---|---|
+| li | x = 1.4513692348833811 (Soldner) | li = 1.110e-16 |
+| li | x = 2 | li = 1.0451637801174927 |
+| ratio | x = 10^1 | pi = 4, li = 6.1656, li - pi = 2.1656, pi / li = 0.648760919, pi ln x / x = 0.921034037 |
+| ratio | x = 10^2 | pi = 25, li = 30.1261, li - pi = 5.1261, pi / li = 0.829844072, pi ln x / x = 1.151292546 |
+| ratio | x = 10^3 | pi = 168, li = 177.6097, li - pi = 9.6097, pi / li = 0.945894508, pi ln x / x = 1.160502887 |
+| ratio | x = 10^4 | pi = 1229, li = 1246.1372, li - pi = 17.1372, pi / li = 0.986247730, pi ln x / x = 1.131950832 |
+| ratio | x = 10^5 | pi = 9592, li = 9629.8090, li - pi = 37.8090, pi / li = 0.996073754, pi ln x / x = 1.104319811 |
+| ratio | x = 10^6 | pi = 78498, li = 78627.5492, li - pi = 129.5492, pi / li = 0.998352369, pi ln x / x = 1.084489948 |
+| ratio | x = 10^7 | pi = 664579, li = 664918.4050, li - pi = 339.4050, pi / li = 0.999489554, pi ln x / x = 1.071174789 |
+| ratio | x = 10^8 | pi = 5761455, li = 5762209.3754, li - pi = 754.3754, pi / li = 0.999869082, pi ln x / x = 1.061299232 |
+| bounds | largest pi(p) ln p / p over all primes | 1.255058713 at p = 113 (bound 1.25506) |
+| bounds | smallest (pi(p) - 1) ln p / p over primes p >= 19 | 1.045022844 at p = 29 (bound 1) |
+| bounds | smallest li(p) - pi(p) over all primes | 0.045164 at p = 2 (bound 0) |
+| bounds | largest (li(p) - pi(p) + 1) / (sqrt(p) ln p / (8 pi)) over primes p > 2657 | 0.979675 at p = 2659 (bound 1) |
