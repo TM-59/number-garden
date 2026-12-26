@@ -149,7 +149,7 @@ static void test_explicit_bounds(void)
         if (!(li > (double)n)) {
             below_li = 0;
         }
-        if (p >= 2657 && !(li - (double)(n - 1) < sqrt(x) * lx / (8 * pi()))) {
+        if (p > 2657 && !(li - (double)(n - 1) < sqrt(x) * lx / (8 * pi()))) {
             schoenfeld = 0;
         }
     }

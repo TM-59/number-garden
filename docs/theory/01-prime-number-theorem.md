@@ -84,4 +84,4 @@ the second being Schoenfeld's bound (1976), which he proved for all $x \ge 2657$
 
 **Code.** `next_prime` walks through the primes of the sieve, `prime_count` gives $n$ and `logarithmic_integral` gives $\mathrm{li}(p_n)$.
 
-**Numerical check.** `test_explicit_bounds`: at every prime $p_n \le 10^8$, the four inequalities above hold at the ends of the interval where they are tightest (from $p_n \ge 19$, every $p_n$, every $p_n$ and $p_n \ge 2657$ respectively), and the interval from the largest prime to $x = 10^8$ is checked at $x = 10^8$.
+**Numerical check.** `test_explicit_bounds`: at every prime $p_n \le 10^8$, the four inequalities above hold at the ends of the interval where they are tightest (for the first and the fourth only on intervals inside their range: from $p_n = 19$, whose interval starts at the prime 17, and from the prime after 2657, which is itself prime), and the interval from the largest prime to $x = 10^8$ is checked at $x = 10^8$.
