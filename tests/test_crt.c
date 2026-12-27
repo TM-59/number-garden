@@ -136,7 +136,7 @@ static void test_impossible_systems_are_reported(void)
     CHECK(crt_solve(r1, m1, 3, &x, &period) == 1);
     const uint64_t r2[2] = {5, 6}, m2[2] = {big, big - 1};
     CHECK(crt_solve(r2, m2, 2, &x, &period) == 0 && x % big == 5 && x % (big - 1) == 6);
-    const uint64_t r3[3] = {5, 6, 1}, m3[3] = {big, big - 1, 3};
+    const uint64_t r3[3] = {5, 6, 1}, m3[3] = {big, big - 1, 7};
     CHECK(crt_solve(r3, m3, 3, &x, &period) == -1);
 }
 
