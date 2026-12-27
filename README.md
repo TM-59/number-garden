@@ -89,11 +89,23 @@ There is a field with $q$ elements for every prime power $q = p^n$: polynomials 
 | $\varphi(d)$ elements of every order $d$, six fields | equal |
 | Field with 256 elements | polynomial and products of the AES standard |
 
+### Burnside's lemma
+
+The number of different objects up to symmetry is the mean number of objects that a symmetry leaves unchanged ([src/burnside.c](src/burnside.c), theory in [docs/theory/06-burnside.md](docs/theory/06-burnside.md)). It counts necklaces, bracelets and coloured cubes without writing them down; the tests do write them down.
+
+![Necklaces and bracelets of n beads](docs/theory/figures/necklaces.svg)
+
+| Check (all exact) | Formula | Counted one by one |
+|---|---|---|
+| Necklaces and bracelets of 16 beads in two colours | 4116, 2250 | 4116, 2250 |
+| All pairs with $k \le 5$ colours, $n \le 16$ beads, $k^n \le 100\,000$ | 57 pairs | 57 of 57 equal |
+| Faces, edges, corners of the cube in three colours | 57, 22 815, 333 | 57, 22 815, 333 |
+
 ## Running
 
 ```sh
 make               # build the tests and the figure generator
-make test          # the models against theory (about a second: the sieve runs to 10^8)
+make test          # the models against theory (a few seconds: the sieve runs to 10^8)
 make check         # build, tests and the theory handbook check
 make theory-figs   # regenerate docs/theory/figures and values.md
 make theory-check  # docs/theory against the code
@@ -103,7 +115,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Algebra and number theory: Group actions and Burnside's lemma, Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
+Algebra and number theory: Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
 
 ## License
 
