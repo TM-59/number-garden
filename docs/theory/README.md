@@ -86,7 +86,7 @@ The sieve runs once up to $x = 10^8$. The tabulated values are written out in `t
 | `test_large_numbers` | the law against Euler's criterion for 20 000 numbers modulo $2^{64} - 59$ | exact |
 | `test_number_of_irreducible_polynomials` | counts for $p \le 11$, $p^n < 5000$ against Gauss's formula | exact |
 | `test_field_axioms` | the axioms for all triples in 15 fields with up to 32 elements | exact |
-| `test_the_field_of_aes` | polynomial and three products in the field with 256 elements against FIPS 197 | exact |
+| `test_the_field_of_aes` | polynomial (4.3) and products (4.6, 4.7) in the field with 256 elements against FIPS 197, and the inverse pair 53, ca | exact |
 | `test_primitive_element_generates_the_field` | the powers of the primitive element in every field below 5000 elements | exact, each element once |
 | `test_number_of_elements_of_each_order` | elements of every order in six fields against $\varphi(d)$ | exact |
 | `test_frobenius_map_and_subfields` | $(a+b)^p$ for all pairs and the solutions of $x^{p^d} = x$ in five fields | exact |

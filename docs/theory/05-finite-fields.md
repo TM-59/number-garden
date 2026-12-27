@@ -18,7 +18,7 @@ $$N_p(n) = \frac1n\sum_{d \mid n}\mu(d)\,p^{n/d} > 0 .$$
 
 **Code.** `poly_irreducible` in `src/field.c` tries all divisors up to degree $n/2$; `gf_init` takes the first irreducible polynomial; `gf_add` and `gf_mul` calculate modulo it. An element is written as the number whose digits in base $p$ are its coefficients.
 
-**Numerical check.** All checks are exact. `test_number_of_irreducible_polynomials`: the counts for $p \le 11$ and $p^n < 5000$ against Gauss's formula. `test_field_axioms`: associative, commutative and distributive laws and inverses for all triples in 15 fields with up to 32 elements. `test_the_field_of_aes`: for 256 elements the first irreducible polynomial is $X^8 + X^4 + X^3 + X + 1$, the one of the encryption standard AES, and products equal the examples printed in the standard (FIPS 197, section 4.2).
+**Numerical check.** All checks are exact. `test_number_of_irreducible_polynomials`: the counts for $p \le 11$ and $p^n < 5000$ against Gauss's formula. `test_field_axioms`: associative, commutative and distributive laws and inverses for all triples in 15 fields with up to 32 elements. `test_the_field_of_aes`: for 256 elements the first irreducible polynomial is $X^8 + X^4 + X^3 + X + 1$, the one of the encryption standard AES, and products agree with the standard: $57 \cdot 13 = \mathrm{fe}$ is printed there (FIPS 197, equation 4.7), $57 \cdot 83 = \mathrm{c1}$ is the sum of its multiples 38, ae and 57 (equation 4.6).
 
 ## S14 — The non-zero elements are the powers of one of them
 
