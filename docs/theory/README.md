@@ -11,6 +11,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 
 1. [The prime number theorem](01-prime-number-theorem.md) — counting primes with a sieve, the logarithmic integral, the ratio $\pi(x)/\mathrm{li}(x) \to 1$ and explicit bounds
 2. [Fermat's little theorem and the Miller–Rabin test](02-miller-rabin.md) — pseudoprimes, the number of liars, a primality test that is exact for 64-bit numbers
+3. [The Chinese remainder theorem](03-chinese-remainder.md) — coprime moduli, moduli with a common factor
 
 ## How the pieces depend on each other
 
@@ -22,6 +23,7 @@ flowchart TD
     S02 --> S04
     S05["S05 Fermat: a^(p-1) = 1 mod p"] --> S06["S06 the strong test: at most 1/4 of the bases lie"]
     S06 --> S07["S07 a few fixed bases decide every 64-bit number"]
+    S08["S08 remainders by coprime moduli fix a number below the product"] --> S09["S09 general moduli: solvable when the remainders agree modulo every gcd"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -35,6 +37,8 @@ flowchart TD
 | S05 | $a^{p-1} \equiv 1 \pmod p$ for prime $p \nmid a$; pseudoprimes and Carmichael numbers show that the converse fails | [2](02-miller-rabin.md) | `figures/pseudoprimes.svg` | `src/miller.c#mod_mul`, `src/miller.c#mod_pow`, `src/miller.c#fermat_passes`, `src/miller.c#is_carmichael` | `tests/test_miller.c#test_modular_arithmetic`, `tests/test_miller.c#test_fermat_little_theorem`, `tests/test_miller.c#test_fermat_pseudoprimes_and_carmichael_numbers` |
 | S06 | The number of bases for which an odd composite $n$ passes the strong test is given by Monier's formula and is at most $\varphi(n)/4$ for $n \ne 9$ | [2](02-miller-rabin.md) | `figures/liars.svg` | `src/miller.c#miller_rabin_passes`, `src/miller.c#strong_liars` | `tests/test_miller.c#test_number_of_strong_liars`, `tests/test_miller.c#test_miller_rabin_catches_carmichael_numbers` |
 | S07 | The bases 2, 3, 5, 7 decide every $n < 3\,215\,031\,751$, the first twelve primes every $n < 2^{64}$ | [2](02-miller-rabin.md) | `figures/strong-bases.svg` | `src/miller.c#miller_rabin` | `tests/test_miller.c#test_miller_rabin_agrees_with_the_sieve`, `tests/test_miller.c#test_miller_rabin_beyond_the_sieve` |
+| S08 | For pairwise coprime moduli every system $x \equiv r_i \pmod{m_i}$ has exactly one solution below $\prod m_i$ | [3](03-chinese-remainder.md) | `figures/crt-grid.svg` | `src/crt.c#mod_inverse`, `src/crt.c#crt_solve` | `tests/test_crt.c#test_inverse`, `tests/test_crt.c#test_residues_and_numbers_correspond_one_to_one`, `tests/test_crt.c#test_sun_zi`, `tests/test_crt.c#test_random_systems` |
+| S09 | For any moduli there is a solution if and only if $r_i \equiv r_j \pmod{\gcd(m_i, m_j)}$, unique below the least common multiple | [3](03-chinese-remainder.md) | `figures/crt-share.svg` | `src/crt.c#crt_solve` | `tests/test_crt.c#test_moduli_with_a_common_factor`, `tests/test_crt.c#test_impossible_systems_are_reported` |
 
 ## Checks and tolerances
 
@@ -53,6 +57,12 @@ The sieve runs once up to $x = 10^8$. The tabulated values are written out in `t
 | `test_number_of_strong_liars` | liars of every odd composite $n < 3000$ against Monier's formula and $\varphi(n)/4$ | exact; $n = 9$ alone may exceed the bound |
 | `test_miller_rabin_agrees_with_the_sieve` | the test against the sieve for $0 \le n \le 10^7$ | exact |
 | `test_miller_rabin_beyond_the_sieve` | known pseudoprimes to 4 and 9 bases, $2^{61} - 1$, $2^{64} - 59$ and the numbers above it | exact |
+| `test_inverse` | $ab \bmod m$ against 1 for all moduli 2 to 400; the inverse of 2 modulo $2^{64} - 59$ | exact |
+| `test_residues_and_numbers_correspond_one_to_one` | all 5544 residues modulo 7, 8, 9, 11 give different numbers with these remainders | exact |
+| `test_sun_zi` | remainders 2, 3, 2 by 3, 5, 7 against 23 | exact |
+| `test_random_systems` | 100 000 random systems with coprime moduli and periods up to $2^{64}$ against the known solution | exact |
+| `test_moduli_with_a_common_factor` | all 90 000 systems with two moduli up to 24 against trying every $x$ | exact |
+| `test_impossible_systems_are_reported` | a contradiction and a period above 64 bits are reported | exact |
 
 ## Public functions that state no law
 
