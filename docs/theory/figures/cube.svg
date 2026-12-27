@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" width="720" height="490" font-family="sans-serif" font-size="12">
+<rect width="720" height="490" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Colourings of the cube up to rotation</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">1</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="160.0" y1="44" x2="160.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="318.3" x2="700" y2="318.3" stroke="#e3e3e3"/>
+<text x="160.0" y="382" text-anchor="middle" fill="#444">2</text>
+<text x="62" y="322.3" text-anchor="end" fill="#444">1.43</text>
+<line x1="250.0" y1="44" x2="250.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="272.6" x2="700" y2="272.6" stroke="#e3e3e3"/>
+<text x="250.0" y="382" text-anchor="middle" fill="#444">3</text>
+<text x="62" y="276.6" text-anchor="end" fill="#444">2.86</text>
+<line x1="340.0" y1="44" x2="340.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="226.9" x2="700" y2="226.9" stroke="#e3e3e3"/>
+<text x="340.0" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="230.9" text-anchor="end" fill="#444">4.29</text>
+<line x1="430.0" y1="44" x2="430.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="181.1" x2="700" y2="181.1" stroke="#e3e3e3"/>
+<text x="430.0" y="382" text-anchor="middle" fill="#444">5</text>
+<text x="62" y="185.1" text-anchor="end" fill="#444">5.71</text>
+<line x1="520.0" y1="44" x2="520.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="135.4" x2="700" y2="135.4" stroke="#e3e3e3"/>
+<text x="520.0" y="382" text-anchor="middle" fill="#444">6</text>
+<text x="62" y="139.4" text-anchor="end" fill="#444">7.14</text>
+<line x1="610.0" y1="44" x2="610.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="89.7" x2="700" y2="89.7" stroke="#e3e3e3"/>
+<text x="610.0" y="382" text-anchor="middle" fill="#444">7</text>
+<text x="62" y="93.7" text-anchor="end" fill="#444">8.57</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">8</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">10</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">colours k</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">log10 of the number</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="70.0,364.0 160.0,332.0 250.0,307.8 340.0,287.8 430.0,271.1 520.0,256.9 610.0,244.6 700.0,233.8 "/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="70.0,364.0 160.0,289.2 250.0,224.5 340.0,176.9 430.0,139.7 520.0,109.3 610.0,83.6 700.0,61.4 "/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="70.0,364.0 160.0,320.4 250.0,283.3 340.0,253.1 430.0,228.9 520.0,208.8 610.0,191.7 700.0,176.9 "/>
+<circle cx="70.0" cy="364.0" r="3.5" fill="#d62728"/>
+<circle cx="160.0" cy="332.0" r="3.5" fill="#d62728"/>
+<circle cx="250.0" cy="307.8" r="3.5" fill="#d62728"/>
+<circle cx="340.0" cy="287.8" r="3.5" fill="#d62728"/>
+<circle cx="430.0" cy="271.1" r="3.5" fill="#d62728"/>
+<circle cx="520.0" cy="256.9" r="3.5" fill="#d62728"/>
+<circle cx="610.0" cy="244.6" r="3.5" fill="#d62728"/>
+<circle cx="700.0" cy="233.8" r="3.5" fill="#d62728"/>
+<circle cx="70.0" cy="364.0" r="3.5" fill="#1f77b4"/>
+<circle cx="160.0" cy="289.2" r="3.5" fill="#1f77b4"/>
+<circle cx="250.0" cy="224.5" r="3.5" fill="#1f77b4"/>
+<circle cx="70.0" cy="364.0" r="3.5" fill="#2ca02c"/>
+<circle cx="160.0" cy="320.4" r="3.5" fill="#2ca02c"/>
+<circle cx="250.0" cy="283.3" r="3.5" fill="#2ca02c"/>
+<circle cx="340.0" cy="253.1" r="3.5" fill="#2ca02c"/>
+<circle cx="430.0" cy="228.9" r="3.5" fill="#2ca02c"/>
+</g>
+<rect x="70" y="420" width="630" height="62" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#d62728" stroke-width="2"/><text x="98" y="437" fill="#222">6 faces</text>
+<line x1="391" y1="433" x2="407" y2="433" stroke="#1f77b4" stroke-width="2"/><text x="413" y="437" fill="#222">12 edges</text>
+<line x1="76" y1="451" x2="92" y2="451" stroke="#2ca02c" stroke-width="2"/><text x="98" y="455" fill="#222">8 corners</text>
+<circle cx="399" cy="451" r="4" fill="#d62728"/><text x="413" y="455" fill="#222">counted</text>
+<circle cx="84" cy="469" r="4" fill="#1f77b4"/><text x="98" y="473" fill="#222">counted</text>
+<circle cx="399" cy="469" r="4" fill="#2ca02c"/><text x="413" y="473" fill="#222">counted</text>
+</svg>

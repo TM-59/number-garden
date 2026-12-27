@@ -12,6 +12,9 @@ Why the program is correct, from the repository alone: every theorem the code re
 1. [The prime number theorem](01-prime-number-theorem.md) — counting primes with a sieve, the logarithmic integral, the ratio $\pi(x)/\mathrm{li}(x) \to 1$ and explicit bounds
 2. [Fermat's little theorem and the Miller–Rabin test](02-miller-rabin.md) — pseudoprimes, the number of liars, a primality test that is exact for 64-bit numbers
 3. [The Chinese remainder theorem](03-chinese-remainder.md) — coprime moduli, moduli with a common factor
+4. [Quadratic reciprocity](04-reciprocity.md) — squares modulo a prime, the law, the Jacobi symbol
+5. [Finite fields](05-finite-fields.md) — a field for every prime power, primitive elements, the Frobenius map
+6. [Burnside's lemma](06-burnside.md) — orbits and fixed points, necklaces and bracelets, colourings of the cube
 
 ## How the pieces depend on each other
 
@@ -24,6 +27,16 @@ flowchart TD
     S05["S05 Fermat: a^(p-1) = 1 mod p"] --> S06["S06 the strong test: at most 1/4 of the bases lie"]
     S06 --> S07["S07 a few fixed bases decide every 64-bit number"]
     S08["S08 remainders by coprime moduli fix a number below the product"] --> S09["S09 general moduli: solvable when the remainders agree modulo every gcd"]
+    S05 --> S10["S10 Euler: (a/p) = a^((p-1)/2) mod p"]
+    S10 --> S11["S11 (p/q)(q/p) = -1 only when p and q are both 3 mod 4"]
+    S11 --> S12["S12 the Jacobi symbol by the law, without factoring"]
+    S08 --> S12
+    S05 --> S13["S13 polynomials modulo an irreducible one: a field with p^n elements"]
+    S13 --> S14["S14 the non-zero elements are the powers of one"]
+    S14 --> S15["S15 x^(p^d) = x cuts out the subfields"]
+    S16["S16 Burnside: orbits = mean number of fixed points"] --> S17["S17 necklaces and bracelets"]
+    S16 --> S18["S18 colourings of the cube"]
+    S05 -.-> S17
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -39,6 +52,15 @@ flowchart TD
 | S07 | The bases 2, 3, 5, 7 decide every $n < 3\,215\,031\,751$, the first twelve primes every $n < 2^{64}$ | [2](02-miller-rabin.md) | `figures/strong-bases.svg` | `src/miller.c#miller_rabin` | `tests/test_miller.c#test_miller_rabin_agrees_with_the_sieve`, `tests/test_miller.c#test_miller_rabin_beyond_the_sieve` |
 | S08 | For pairwise coprime moduli every system $x \equiv r_i \pmod{m_i}$ has exactly one solution below $\prod m_i$ | [3](03-chinese-remainder.md) | `figures/crt-grid.svg` | `src/crt.c#mod_inverse`, `src/crt.c#crt_solve` | `tests/test_crt.c#test_inverse`, `tests/test_crt.c#test_residues_and_numbers_correspond_one_to_one`, `tests/test_crt.c#test_sun_zi`, `tests/test_crt.c#test_random_systems` |
 | S09 | For any moduli there is a solution if and only if $r_i \equiv r_j \pmod{\gcd(m_i, m_j)}$, unique below the least common multiple | [3](03-chinese-remainder.md) | `figures/crt-share.svg` | `src/crt.c#crt_solve` | `tests/test_crt.c#test_moduli_with_a_common_factor`, `tests/test_crt.c#test_impossible_systems_are_reported` |
+| S10 | $(a/p) \equiv a^{(p-1)/2} \pmod p$, and half of the non-zero residues are squares | [4](04-reciprocity.md) | `figures/squares.svg` | `src/reciprocity.c#legendre` | `tests/test_reciprocity.c#test_euler_criterion` |
+| S11 | $(p/q)(q/p) = (-1)^{(p-1)(q-1)/4}$ for odd primes, with the supplements for $-1$ and 2 | [4](04-reciprocity.md) | `figures/reciprocity.svg` | `src/reciprocity.c#legendre` | `tests/test_reciprocity.c#test_law_of_quadratic_reciprocity`, `tests/test_reciprocity.c#test_supplementary_laws` |
+| S12 | The Jacobi symbol follows the same laws; it is 1 for $\varphi(n)/2$ residues, of which only $\varphi(n)/2^r$ are squares | [4](04-reciprocity.md) | `figures/jacobi-share.svg` | `src/reciprocity.c#jacobi` | `tests/test_reciprocity.c#test_jacobi_symbol`, `tests/test_reciprocity.c#test_symbol_one_does_not_mean_square`, `tests/test_reciprocity.c#test_large_numbers` |
+| S13 | Polynomials modulo an irreducible one of degree $n$ form a field with $p^n$ elements; there are $\frac1n\sum_{d \mid n}\mu(d)p^{n/d}$ such monic polynomials | [5](05-finite-fields.md) | `figures/irreducible.svg` | `src/field.c#poly_irreducible`, `src/field.c#gf_init`, `src/field.c#gf_add`, `src/field.c#gf_mul` | `tests/test_field.c#test_number_of_irreducible_polynomials`, `tests/test_field.c#test_field_axioms`, `tests/test_field.c#test_the_field_of_aes` |
+| S14 | The non-zero elements of a finite field are the powers of a primitive element; $\varphi(d)$ elements have order $d$ | [5](05-finite-fields.md) | `figures/field-powers.svg` | `src/field.c#gf_order`, `src/field.c#gf_primitive` | `tests/test_field.c#test_primitive_element_generates_the_field`, `tests/test_field.c#test_number_of_elements_of_each_order` |
+| S15 | $(a+b)^p = a^p + b^p$, and $x^{p^d} = x$ has $p^{\gcd(d,n)}$ solutions in the field with $p^n$ elements | [5](05-finite-fields.md) | `figures/frobenius.svg` | `src/field.c#gf_pow` | `tests/test_field.c#test_frobenius_map_and_subfields` |
+| S16 | The number of orbits of a finite group is the mean number of fixed points; for colourings the mean of $k^{c(g)}$ | [6](06-burnside.md) | `figures/burnside-fixed.svg` | `src/burnside.c#group_generate`, `src/burnside.c#fixed_colourings`, `src/burnside.c#count_orbits` | `tests/test_burnside.c#test_generated_groups`, `tests/test_burnside.c#test_fixed_colourings_and_stabilisers` |
+| S17 | There are $\frac1n\sum_{d \mid n}\varphi(d)k^{n/d}$ necklaces of $n$ beads in $k$ colours, with a similar formula for bracelets | [6](06-burnside.md) | `figures/necklaces.svg` | `src/burnside.c#necklaces`, `src/burnside.c#bracelets` | `tests/test_burnside.c#test_necklaces_against_enumeration`, `tests/test_burnside.c#test_necklaces_with_a_prime_number_of_beads` |
+| S18 | The faces of a cube have $(k^6 + 3k^4 + 12k^3 + 8k^2)/24$ colourings up to rotation, with similar polynomials for edges and corners | [6](06-burnside.md) | `figures/cube.svg` | `src/burnside.c#cube_group`, `src/burnside.c#count_orbits` | `tests/test_burnside.c#test_colourings_of_the_cube` |
 
 ## Checks and tolerances
 
@@ -63,6 +85,23 @@ The sieve runs once up to $x = 10^8$. The tabulated values are written out in `t
 | `test_random_systems` | 100 000 random systems with coprime moduli and periods up to $2^{64}$ against the known solution | exact |
 | `test_moduli_with_a_common_factor` | all 90 000 systems with two moduli up to 24 against trying every $x$ | exact |
 | `test_impossible_systems_are_reported` | a contradiction and a period above 64 bits are reported | exact |
+| `test_euler_criterion` | $(a/p)$ for all $0 \le a < p < 1000$ against a list of squares | exact |
+| `test_law_of_quadratic_reciprocity` | the law for the 753 378 pairs of odd primes below $10^4$ | exact |
+| `test_supplementary_laws` | $(-1/p)$ and $(2/p)$ for the odd primes below $10^4$ against $p \bmod 4$ and $p \bmod 8$ | exact |
+| `test_jacobi_symbol` | $(a/n)$ for odd $n < 1000$, $0 \le a < 2n$, against the product of Legendre symbols | exact |
+| `test_symbol_one_does_not_mean_square` | squares and residues with symbol 1 for odd $n < 1000$ against $\varphi(n)/2^r$ and $\varphi(n)/2$ | exact |
+| `test_large_numbers` | the law against Euler's criterion for 20 000 numbers modulo $2^{64} - 59$ | exact |
+| `test_number_of_irreducible_polynomials` | counts for $p \le 11$, $p^n < 5000$ against Gauss's formula | exact |
+| `test_field_axioms` | the axioms for all triples in 15 fields with up to 32 elements | exact |
+| `test_the_field_of_aes` | polynomial (4.3) and products (4.6, 4.7) in the field with 256 elements against FIPS 197, and the inverse pair 53, ca | exact |
+| `test_primitive_element_generates_the_field` | the powers of the primitive element in every field below 5000 elements | exact, each element once |
+| `test_number_of_elements_of_each_order` | elements of every order in six fields against $\varphi(d)$ | exact |
+| `test_frobenius_map_and_subfields` | $(a+b)^p$ for all pairs and the solutions of $x^{p^d} = x$ in five fields | exact |
+| `test_generated_groups` | orders 5, 10 and 120 of three groups on five places; no element twice; a full table is reported | exact |
+| `test_fixed_colourings_and_stabilisers` | fixed two-colourings of the cube against counting; orbit times stabiliser against 24 | exact |
+| `test_necklaces_against_enumeration` | necklaces and bracelets for $k \le 5$, $k^n \le 100\,000$, $n \le 16$ against writing down all strings | exact |
+| `test_necklaces_with_a_prime_number_of_beads` | $(k^p - k)/p + k$ for $p \le 13$, $k \le 9$ | exact |
+| `test_colourings_of_the_cube` | faces, edges and corners for $k \le 9$ against the polynomials, and up to 600 000 colourings against writing them down | exact |
 
 ## Public functions that state no law
 

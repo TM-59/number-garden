@@ -44,3 +44,59 @@ Primes counted by the sieve up to 10^8; li(x) by Ramanujan's series.
 | crt-share | moduli 12 and 24 | 24 of 288 systems solvable, gcd 12 |
 | crt-share | moduli 12 and 30 | 60 of 360 systems solvable, gcd 6 |
 | crt-share | moduli 12 and 36 | 36 of 432 systems solvable, gcd 12 |
+| squares | p = 3 | 1 of 2 residues are squares |
+| squares | p = 5 | 2 of 4 residues are squares |
+| squares | p = 7 | 3 of 6 residues are squares |
+| squares | p = 11 | 5 of 10 residues are squares |
+| squares | p = 13 | 6 of 12 residues are squares |
+| squares | p = 17 | 8 of 16 residues are squares |
+| squares | p = 19 | 9 of 18 residues are squares |
+| squares | p = 23 | 11 of 22 residues are squares |
+| squares | p = 29 | 14 of 28 residues are squares |
+| reciprocity | odd primes below 120 | 262 symbols (p/q) = 1 with (q/p) = 1, 105 with (q/p) = -1 |
+| jacobi-share | n = 11 | 5 residues with symbol 1, 5 of them squares |
+| jacobi-share | n = 15 | 4 residues with symbol 1, 2 of them squares |
+| jacobi-share | n = 105 | 24 residues with symbol 1, 6 of them squares |
+| irreducible | p = 2, n = 13 | 630 of 8192 polynomials, formula 630 |
+| irreducible | p = 2, n = 14 | 1161 of 16384 polynomials, formula 1161 |
+| irreducible | p = 3, n = 8 | 810 of 6561 polynomials, formula 810 |
+| irreducible | p = 3, n = 9 | 2184 of 19683 polynomials, formula 2184 |
+| irreducible | p = 5, n = 5 | 624 of 3125 polynomials, formula 624 |
+| irreducible | p = 5, n = 6 | 2580 of 15625 polynomials, formula 2580 |
+| field-powers | 256 elements | primitive element 3 of order 255; its 17th power 225 of order 15 |
+| frobenius | 4096 elements, d = 1 | 2 solutions |
+| frobenius | 4096 elements, d = 2 | 4 solutions |
+| frobenius | 4096 elements, d = 3 | 8 solutions |
+| frobenius | 4096 elements, d = 4 | 16 solutions |
+| frobenius | 4096 elements, d = 5 | 2 solutions |
+| frobenius | 4096 elements, d = 6 | 64 solutions |
+| frobenius | 4096 elements, d = 7 | 2 solutions |
+| frobenius | 4096 elements, d = 8 | 16 solutions |
+| frobenius | 4096 elements, d = 9 | 8 solutions |
+| frobenius | 4096 elements, d = 10 | 4 solutions |
+| frobenius | 4096 elements, d = 11 | 2 solutions |
+| frobenius | 4096 elements, d = 12 | 4096 solutions |
+| burnside-fixed | turn by 0 of 12 | 4096 of 4096 strings unchanged |
+| burnside-fixed | turn by 1 of 12 | 2 of 4096 strings unchanged |
+| burnside-fixed | turn by 2 of 12 | 4 of 4096 strings unchanged |
+| burnside-fixed | turn by 3 of 12 | 8 of 4096 strings unchanged |
+| burnside-fixed | turn by 4 of 12 | 16 of 4096 strings unchanged |
+| burnside-fixed | turn by 5 of 12 | 2 of 4096 strings unchanged |
+| burnside-fixed | turn by 6 of 12 | 64 of 4096 strings unchanged |
+| burnside-fixed | turn by 7 of 12 | 2 of 4096 strings unchanged |
+| burnside-fixed | turn by 8 of 12 | 16 of 4096 strings unchanged |
+| burnside-fixed | turn by 9 of 12 | 8 of 4096 strings unchanged |
+| burnside-fixed | turn by 10 of 12 | 4 of 4096 strings unchanged |
+| burnside-fixed | turn by 11 of 12 | 2 of 4096 strings unchanged |
+| necklaces | n = 6, k = 2 | 14 necklaces, 13 bracelets counted; formulas 14, 13 |
+| necklaces | n = 15, k = 2 | 2192 necklaces, 1224 bracelets counted; formulas 2192, 1224 |
+| necklaces | n = 16, k = 2 | 4116 necklaces, 2250 bracelets counted; formulas 4116, 2250 |
+| necklaces | n = 6, k = 3 | 130 necklaces, 92 bracelets counted; formulas 130, 92 |
+| necklaces | n = 9, k = 3 | 2195 necklaces, 1219 bracelets counted; formulas 2195, 1219 |
+| necklaces | n = 10, k = 3 | 5934 necklaces, 3210 bracelets counted; formulas 5934, 3210 |
+| cube | 6 faces, k = 2 | 10 counted, 10 by the lemma |
+| cube | 6 faces, k = 3 | 57 counted, 57 by the lemma |
+| cube | 12 edges, k = 2 | 218 counted, 218 by the lemma |
+| cube | 12 edges, k = 3 | 22815 counted, 22815 by the lemma |
+| cube | 8 corners, k = 2 | 23 counted, 23 by the lemma |
+| cube | 8 corners, k = 3 | 333 counted, 333 by the lemma |
