@@ -181,7 +181,7 @@ int main(int argc, char **argv)
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); "
                     "do not edit by hand.\n\nPrimes counted by the sieve up to 10^8; li(x) by "
                     "Ramanujan's series.\n\n| Figure | Point | Value |\n|---|---|---|\n");
-    int bad = staircase() | li_figure() | ratio() | bounds() | figs_miller() | figs_crt();
+    int bad = staircase() | li_figure() | ratio() | bounds() | figs_miller() | figs_crt() | figs_reciprocity();
     sieve_free(&sieve);
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");

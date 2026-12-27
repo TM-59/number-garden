@@ -62,6 +62,19 @@ Remainders by coprime moduli fix a number below their product; for other moduli 
 | All residues modulo 7, 8, 9, 11 | 5544 different numbers | $7 \cdot 8 \cdot 9 \cdot 11 = 5544$ |
 | All 90 000 systems with two moduli up to 24 | 64 664 solvable, each equal to a search | sum of the least common multiples |
 
+### Quadratic reciprocity
+
+Whether $p$ is a square modulo $q$ and whether $q$ is a square modulo $p$ have the same answer, unless both primes leave the remainder 3 by 4 ([src/reciprocity.c](src/reciprocity.c), theory in [docs/theory/04-reciprocity.md](docs/theory/04-reciprocity.md)). The law is tested on symbols from Euler's criterion, which does not use it, and then used to compute the Jacobi symbol without factoring.
+
+![Pairs of primes where p is a square modulo q](docs/theory/figures/reciprocity.svg)
+
+| Check (all exact) | Measured |
+|---|---|
+| The law for the pairs of odd primes below $10^4$ | holds for 753 378 of 753 378 |
+| Euler's criterion against a list of squares, $p < 1000$ | 76 125 symbols, 0 wrong |
+| Jacobi symbol against the product of Legendre symbols, odd $n < 1000$ | 500 000 symbols, 0 wrong |
+| Jacobi symbol against Euler's criterion modulo $2^{64} - 59$ | 20 000 of 20 000 equal |
+
 ## Running
 
 ```sh
@@ -76,7 +89,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Algebra and number theory: Quadratic reciprocity, Finite fields GF(p^n), Group actions and Burnside's lemma, Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
+Algebra and number theory: Finite fields GF(p^n), Group actions and Burnside's lemma, Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
 
 ## License
 

@@ -44,3 +44,16 @@ Primes counted by the sieve up to 10^8; li(x) by Ramanujan's series.
 | crt-share | moduli 12 and 24 | 24 of 288 systems solvable, gcd 12 |
 | crt-share | moduli 12 and 30 | 60 of 360 systems solvable, gcd 6 |
 | crt-share | moduli 12 and 36 | 36 of 432 systems solvable, gcd 12 |
+| squares | p = 3 | 1 of 2 residues are squares |
+| squares | p = 5 | 2 of 4 residues are squares |
+| squares | p = 7 | 3 of 6 residues are squares |
+| squares | p = 11 | 5 of 10 residues are squares |
+| squares | p = 13 | 6 of 12 residues are squares |
+| squares | p = 17 | 8 of 16 residues are squares |
+| squares | p = 19 | 9 of 18 residues are squares |
+| squares | p = 23 | 11 of 22 residues are squares |
+| squares | p = 29 | 14 of 28 residues are squares |
+| reciprocity | odd primes below 120 | 262 symbols (p/q) = 1 with (q/p) = 1, 105 with (q/p) = -1 |
+| jacobi-share | n = 11 | 5 residues with symbol 1, 5 of them squares |
+| jacobi-share | n = 15 | 4 residues with symbol 1, 2 of them squares |
+| jacobi-share | n = 105 | 24 residues with symbol 1, 6 of them squares |
