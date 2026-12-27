@@ -36,6 +36,32 @@ What `make test` compares with theory (measured on the current code):
 
 $\mathrm{li}(x)$ is the far better approximation: at $x = 10^8$ it is off by 754, while $x/\ln x$ is off by about 6 %.
 
+### Fermat's little theorem and the Miller–Rabin test
+
+Raising a few small numbers to a power modulo $n$ decides whether $n$ is prime: exactly, for every 64-bit number ([src/miller.c](src/miller.c), theory in [docs/theory/02-miller-rabin.md](docs/theory/02-miller-rabin.md)). Fermat's theorem alone is fooled by Carmichael numbers such as 561; the strong test exposes each of them with at least three quarters of the bases.
+
+![Composite numbers that look prime](docs/theory/figures/pseudoprimes.svg)
+
+| Check (all exact) | Measured | Expected |
+|---|---|---|
+| Test against the sieve, every $n \le 10^7$ | 664 579 primes, 0 differences | $\pi(10^7) = 664\,579$ |
+| $a^{p-1} \equiv 1 \pmod p$, all $a < p < 3000$ | 593 393 of 593 393 pairs | all |
+| Base-2 pseudoprimes, strong ones and Carmichael numbers below $10^7$ | 750, 162, 105 | the same (OEIS) |
+| Liars of every odd composite $n < 3000$ | equal to Monier's formula | at most $\varphi(n)/4$ for $n \ne 9$ |
+| 3 825 123 056 546 413 051, which passes for the first nine prime bases | composite | $149491 \cdot 747451 \cdot 34233211$ |
+
+### The Chinese remainder theorem
+
+Remainders by coprime moduli fix a number below their product; for other moduli there is a solution exactly when the remainders agree modulo every common divisor ([src/crt.c](src/crt.c), theory in [docs/theory/03-chinese-remainder.md](docs/theory/03-chinese-remainder.md)).
+
+![Remainders of x by 7 and 9](docs/theory/figures/crt-grid.svg)
+
+| Check (all exact) | Measured | Expected |
+|---|---|---|
+| Random systems, 2 to 8 coprime moduli, periods up to $1.8 \times 10^{19}$ | 100 000 of 100 000 recovered | the number the remainders were made from |
+| All residues modulo 7, 8, 9, 11 | 5544 different numbers | $7 \cdot 8 \cdot 9 \cdot 11 = 5544$ |
+| All 90 000 systems with two moduli up to 24 | 64 664 solvable, each equal to a search | sum of the least common multiples |
+
 ## Running
 
 ```sh
@@ -50,7 +76,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Algebra and number theory: Fermat's little theorem and Miller–Rabin, Chinese remainder theorem, Quadratic reciprocity, Finite fields GF(p^n), Group actions and Burnside's lemma, Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
+Algebra and number theory: Quadratic reciprocity, Finite fields GF(p^n), Group actions and Burnside's lemma, Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
 
 ## License
 

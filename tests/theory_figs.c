@@ -1,8 +1,10 @@
 /* Regenerates the figures of docs/theory and the measured values quoted there:
  *   ./theory_figs docs/theory/figures
- * Every count and every li(x) is computed by src/primes.c; nothing is drawn by hand. */
+ * The figures of page 1 are here; each further model has its own tests/figs_<model>.c.
+ * Every value is computed by the models in src; nothing is drawn by hand. */
 #include "../src/primes.h"
 #include "../src/svg.h"
+#include "figs.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -14,9 +16,9 @@
 
 static PrimeSieve sieve;
 static char dir[512];
-static FILE *values;
+FILE *values;
 
-static const char *path(const char *name)
+const char *fig_path(const char *name)
 {
     static char buf[600];
     snprintf(buf, sizeof buf, "%s/%s", dir, name);
@@ -57,7 +59,7 @@ static int staircase(void)
                    {"li(x)", x, li, M, "#1f77b4", SVG_LINE},
                    {"x / ln x", x, xl, M, "#d62728", SVG_LINE}};
     Chart c = {"The prime-counting function up to 100", "x", "count", 0, 100, 0, 32, NULL, 0, 5};
-    return svg_plot(path("staircase.svg"), &c, s, 3);
+    return svg_plot(fig_path("staircase.svg"), &c, s, 3);
 }
 
 /* S02: li(x) on (1, 20] with its zero at Soldner's constant, and the staircase. */
@@ -76,7 +78,7 @@ static int li_figure(void)
     Series s[2] = {{"li(x)", x, li, M, "#1f77b4", SVG_LINE}, {"pi(x)", sx, sy, k, "#222222", SVG_LINE}};
     Chart c = {"The logarithmic integral near x = 1", "x", "value", 1, 20, -3, 10,
                "li = 0 at Soldner's constant", SOLDNER, 19};
-    return svg_plot(path("li.svg"), &c, s, 2);
+    return svg_plot(fig_path("li.svg"), &c, s, 2);
 }
 
 /* S03: pi(x) / li(x) and pi(x) ln x / x against log10 x for 10 <= x <= 10^8. */
@@ -104,7 +106,7 @@ static int ratio(void)
                    {"pi(x) ln x / x", lx, r2, M, "#d62728", SVG_LINE}};
     Chart c = {"The two ratios of the prime number theorem", "log10 x", "ratio", 1, 8, 0.6, 1.25,
                NULL, 0, 7};
-    return svg_plot(path("ratio.svg"), &c, s, 3);
+    return svg_plot(fig_path("ratio.svg"), &c, s, 3);
 }
 
 /* S04: log10 (li(x) - pi(x)) and log10 of Schoenfeld's bound; the tightest margins of S04. */
@@ -157,7 +159,7 @@ static int bounds(void)
                    {"li(x) - pi(x)", lx, gap, M, "#1f77b4", SVG_LINE}};
     Chart c = {"The gap between li(x) and pi(x) against Schoenfeld's bound", "log10 x",
                "log10 of the gap", 3, 8, 0, 4.2, NULL, 0, 5};
-    return svg_plot(path("bounds.svg"), &c, s, 2);
+    return svg_plot(fig_path("bounds.svg"), &c, s, 2);
 }
 
 int main(int argc, char **argv)
@@ -171,7 +173,7 @@ int main(int argc, char **argv)
         fprintf(stderr, "theory_figs: could not allocate the sieve\n");
         return 1;
     }
-    values = fopen(path("values.md"), "w");
+    values = fopen(fig_path("values.md"), "w");
     if (!values) {
         perror("values.md");
         return 1;
@@ -179,7 +181,7 @@ int main(int argc, char **argv)
     fprintf(values, "# Measured values\n\nWritten by `make theory-figs` (tests/theory_figs.c); "
                     "do not edit by hand.\n\nPrimes counted by the sieve up to 10^8; li(x) by "
                     "Ramanujan's series.\n\n| Figure | Point | Value |\n|---|---|---|\n");
-    int bad = staircase() | li_figure() | ratio() | bounds();
+    int bad = staircase() | li_figure() | ratio() | bounds() | figs_miller() | figs_crt();
     sieve_free(&sieve);
     if (fclose(values) != 0 || bad) {
         fprintf(stderr, "theory_figs: could not write every figure\n");

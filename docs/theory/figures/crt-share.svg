@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" width="720" height="454" font-family="sans-serif" font-size="12">
+<rect width="720" height="454" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Share of solvable systems modulo 12 and m</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">0</text>
+<line x1="175.0" y1="44" x2="175.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="310.7" x2="700" y2="310.7" stroke="#e3e3e3"/>
+<text x="175.0" y="382" text-anchor="middle" fill="#444">6</text>
+<text x="62" y="314.7" text-anchor="end" fill="#444">0.183</text>
+<line x1="280.0" y1="44" x2="280.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="257.3" x2="700" y2="257.3" stroke="#e3e3e3"/>
+<text x="280.0" y="382" text-anchor="middle" fill="#444">12</text>
+<text x="62" y="261.3" text-anchor="end" fill="#444">0.367</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">18</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">0.55</text>
+<line x1="490.0" y1="44" x2="490.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="150.7" x2="700" y2="150.7" stroke="#e3e3e3"/>
+<text x="490.0" y="382" text-anchor="middle" fill="#444">24</text>
+<text x="62" y="154.7" text-anchor="end" fill="#444">0.733</text>
+<line x1="595.0" y1="44" x2="595.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="97.3" x2="700" y2="97.3" stroke="#e3e3e3"/>
+<text x="595.0" y="382" text-anchor="middle" fill="#444">30</text>
+<text x="62" y="101.3" text-anchor="end" fill="#444">0.917</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">36</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">1.1</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">m</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">share</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<polyline fill="none" stroke="#aaaaaa" stroke-width="2" points="87.5,73.1 105.0,218.5 122.5,267.0 140.0,291.3 157.5,73.1 175.0,315.5 192.5,73.1 210.0,291.3 227.5,267.0 245.0,218.5 262.5,73.1 280.0,339.8 297.5,73.1 315.0,218.5 332.5,267.0 350.0,291.3 367.5,73.1 385.0,315.5 402.5,73.1 420.0,291.3 437.5,267.0 455.0,218.5 472.5,73.1 490.0,339.8 507.5,73.1 525.0,218.5 542.5,267.0 560.0,291.3 577.5,73.1 595.0,315.5 612.5,73.1 630.0,291.3 647.5,267.0 665.0,218.5 682.5,73.1 700.0,339.8 "/>
+<circle cx="87.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="105.0" cy="218.5" r="3.5" fill="#1f77b4"/>
+<circle cx="122.5" cy="267.0" r="3.5" fill="#1f77b4"/>
+<circle cx="140.0" cy="291.3" r="3.5" fill="#1f77b4"/>
+<circle cx="157.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="175.0" cy="315.5" r="3.5" fill="#1f77b4"/>
+<circle cx="192.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="210.0" cy="291.3" r="3.5" fill="#1f77b4"/>
+<circle cx="227.5" cy="267.0" r="3.5" fill="#1f77b4"/>
+<circle cx="245.0" cy="218.5" r="3.5" fill="#1f77b4"/>
+<circle cx="262.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="280.0" cy="339.8" r="3.5" fill="#1f77b4"/>
+<circle cx="297.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="315.0" cy="218.5" r="3.5" fill="#1f77b4"/>
+<circle cx="332.5" cy="267.0" r="3.5" fill="#1f77b4"/>
+<circle cx="350.0" cy="291.3" r="3.5" fill="#1f77b4"/>
+<circle cx="367.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="385.0" cy="315.5" r="3.5" fill="#1f77b4"/>
+<circle cx="402.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="420.0" cy="291.3" r="3.5" fill="#1f77b4"/>
+<circle cx="437.5" cy="267.0" r="3.5" fill="#1f77b4"/>
+<circle cx="455.0" cy="218.5" r="3.5" fill="#1f77b4"/>
+<circle cx="472.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="490.0" cy="339.8" r="3.5" fill="#1f77b4"/>
+<circle cx="507.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="525.0" cy="218.5" r="3.5" fill="#1f77b4"/>
+<circle cx="542.5" cy="267.0" r="3.5" fill="#1f77b4"/>
+<circle cx="560.0" cy="291.3" r="3.5" fill="#1f77b4"/>
+<circle cx="577.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="595.0" cy="315.5" r="3.5" fill="#1f77b4"/>
+<circle cx="612.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="630.0" cy="291.3" r="3.5" fill="#1f77b4"/>
+<circle cx="647.5" cy="267.0" r="3.5" fill="#1f77b4"/>
+<circle cx="665.0" cy="218.5" r="3.5" fill="#1f77b4"/>
+<circle cx="682.5" cy="73.1" r="3.5" fill="#1f77b4"/>
+<circle cx="700.0" cy="339.8" r="3.5" fill="#1f77b4"/>
+</g>
+<rect x="70" y="420" width="630" height="26" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<line x1="76" y1="433" x2="92" y2="433" stroke="#aaaaaa" stroke-width="2"/><text x="98" y="437" fill="#222">1 / gcd(12, m)</text>
+<circle cx="399" cy="433" r="4" fill="#1f77b4"/><text x="413" y="437" fill="#222">counted</text>
+</svg>

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" width="720" height="490" font-family="sans-serif" font-size="12">
+<rect width="720" height="490" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="bold" fill="#222">Remainders of x by 7 and 9</text>
+<line x1="70.0" y1="44" x2="70.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e3e3"/>
+<text x="70.0" y="382" text-anchor="middle" fill="#444">-1</text>
+<text x="62" y="368.0" text-anchor="end" fill="#444">-1</text>
+<line x1="133.0" y1="44" x2="133.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="332.0" x2="700" y2="332.0" stroke="#e3e3e3"/>
+<text x="133.0" y="382" text-anchor="middle" fill="#444">0</text>
+<text x="62" y="336.0" text-anchor="end" fill="#444">0</text>
+<line x1="196.0" y1="44" x2="196.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="300.0" x2="700" y2="300.0" stroke="#e3e3e3"/>
+<text x="196.0" y="382" text-anchor="middle" fill="#444">1</text>
+<text x="62" y="304.0" text-anchor="end" fill="#444">1</text>
+<line x1="259.0" y1="44" x2="259.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="268.0" x2="700" y2="268.0" stroke="#e3e3e3"/>
+<text x="259.0" y="382" text-anchor="middle" fill="#444">2</text>
+<text x="62" y="272.0" text-anchor="end" fill="#444">2</text>
+<line x1="322.0" y1="44" x2="322.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="236.0" x2="700" y2="236.0" stroke="#e3e3e3"/>
+<text x="322.0" y="382" text-anchor="middle" fill="#444">3</text>
+<text x="62" y="240.0" text-anchor="end" fill="#444">3</text>
+<line x1="385.0" y1="44" x2="385.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="204.0" x2="700" y2="204.0" stroke="#e3e3e3"/>
+<text x="385.0" y="382" text-anchor="middle" fill="#444">4</text>
+<text x="62" y="208.0" text-anchor="end" fill="#444">4</text>
+<line x1="448.0" y1="44" x2="448.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="172.0" x2="700" y2="172.0" stroke="#e3e3e3"/>
+<text x="448.0" y="382" text-anchor="middle" fill="#444">5</text>
+<text x="62" y="176.0" text-anchor="end" fill="#444">5</text>
+<line x1="511.0" y1="44" x2="511.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="140.0" x2="700" y2="140.0" stroke="#e3e3e3"/>
+<text x="511.0" y="382" text-anchor="middle" fill="#444">6</text>
+<text x="62" y="144.0" text-anchor="end" fill="#444">6</text>
+<line x1="574.0" y1="44" x2="574.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="108.0" x2="700" y2="108.0" stroke="#e3e3e3"/>
+<text x="574.0" y="382" text-anchor="middle" fill="#444">7</text>
+<text x="62" y="112.0" text-anchor="end" fill="#444">7</text>
+<line x1="637.0" y1="44" x2="637.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="76.0" x2="700" y2="76.0" stroke="#e3e3e3"/>
+<text x="637.0" y="382" text-anchor="middle" fill="#444">8</text>
+<text x="62" y="80.0" text-anchor="end" fill="#444">8</text>
+<line x1="700.0" y1="44" x2="700.0" y2="364" stroke="#e3e3e3"/>
+<line x1="70" y1="44.0" x2="700" y2="44.0" stroke="#e3e3e3"/>
+<text x="700.0" y="382" text-anchor="middle" fill="#444">9</text>
+<text x="62" y="48.0" text-anchor="end" fill="#444">9</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#888"/>
+<text x="385" y="408" text-anchor="middle" fill="#222">x mod 7</text>
+<text transform="translate(16 204) rotate(-90)" text-anchor="middle" fill="#222">x mod 9</text>
+<defs><clipPath id="plot"><rect x="70" y="44" width="630" height="320"/></clipPath></defs>
+<g clip-path="url(#plot)">
+<circle cx="133.0" cy="332.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="196.0" cy="300.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="259.0" cy="268.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="322.0" cy="236.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="385.0" cy="204.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="448.0" cy="172.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="511.0" cy="140.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="133.0" cy="108.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="196.0" cy="76.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="259.0" cy="332.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="322.0" cy="300.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="385.0" cy="268.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="448.0" cy="236.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="511.0" cy="204.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="133.0" cy="172.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="196.0" cy="140.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="259.0" cy="108.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="322.0" cy="76.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="385.0" cy="332.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="448.0" cy="300.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="511.0" cy="268.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="133.0" cy="236.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="196.0" cy="204.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="259.0" cy="172.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="322.0" cy="140.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="385.0" cy="108.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="448.0" cy="76.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="511.0" cy="332.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="133.0" cy="300.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="196.0" cy="268.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="259.0" cy="236.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="322.0" cy="204.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="385.0" cy="172.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="448.0" cy="140.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="511.0" cy="108.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="133.0" cy="76.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="196.0" cy="332.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="259.0" cy="300.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="322.0" cy="268.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="385.0" cy="236.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="448.0" cy="204.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="511.0" cy="172.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="133.0" cy="140.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="196.0" cy="108.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="259.0" cy="76.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="322.0" cy="332.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="385.0" cy="300.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="448.0" cy="268.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="511.0" cy="236.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="133.0" cy="204.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="196.0" cy="172.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="259.0" cy="140.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="322.0" cy="108.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="385.0" cy="76.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="448.0" cy="332.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="511.0" cy="300.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="133.0" cy="268.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="196.0" cy="236.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="259.0" cy="204.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="322.0" cy="172.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="385.0" cy="140.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="448.0" cy="108.0" r="3.5" fill="#aaaaaa"/>
+<circle cx="511.0" cy="76.0" r="3.5" fill="#aaaaaa"/>
+<polyline fill="none" stroke="#d62728" stroke-width="2" points="133.0,332.0 196.0,300.0 259.0,268.0 322.0,236.0 385.0,204.0 448.0,172.0 511.0,140.0 "/>
+<circle cx="133.0" cy="332.0" r="3.5" fill="#d62728"/>
+<circle cx="196.0" cy="300.0" r="3.5" fill="#d62728"/>
+<circle cx="259.0" cy="268.0" r="3.5" fill="#d62728"/>
+<circle cx="322.0" cy="236.0" r="3.5" fill="#d62728"/>
+<circle cx="385.0" cy="204.0" r="3.5" fill="#d62728"/>
+<circle cx="448.0" cy="172.0" r="3.5" fill="#d62728"/>
+<circle cx="511.0" cy="140.0" r="3.5" fill="#d62728"/>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2" points="133.0,108.0 196.0,76.0 "/>
+<circle cx="133.0" cy="108.0" r="3.5" fill="#1f77b4"/>
+<circle cx="196.0" cy="76.0" r="3.5" fill="#1f77b4"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="2" points="259.0,332.0 322.0,300.0 385.0,268.0 448.0,236.0 511.0,204.0 "/>
+<circle cx="259.0" cy="332.0" r="3.5" fill="#2ca02c"/>
+<circle cx="322.0" cy="300.0" r="3.5" fill="#2ca02c"/>
+<circle cx="385.0" cy="268.0" r="3.5" fill="#2ca02c"/>
+<circle cx="448.0" cy="236.0" r="3.5" fill="#2ca02c"/>
+<circle cx="511.0" cy="204.0" r="3.5" fill="#2ca02c"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="2" points="133.0,172.0 196.0,140.0 259.0,108.0 322.0,76.0 "/>
+<circle cx="133.0" cy="172.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="196.0" cy="140.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="259.0" cy="108.0" r="3.5" fill="#ff7f0e"/>
+<circle cx="322.0" cy="76.0" r="3.5" fill="#ff7f0e"/>
+</g>
+<rect x="70" y="420" width="630" height="62" fill="#ffffff" fill-opacity="0.9" stroke="#ccc"/>
+<circle cx="84" cy="433" r="4" fill="#aaaaaa"/><text x="98" y="437" fill="#222">x = 0 to 62</text>
+<circle cx="399" cy="433" r="4" fill="#d62728"/><line x1="391" y1="433" x2="407" y2="433" stroke="#d62728" stroke-width="2"/><text x="413" y="437" fill="#222">x = 0 to 6</text>
+<circle cx="84" cy="451" r="4" fill="#1f77b4"/><line x1="76" y1="451" x2="92" y2="451" stroke="#1f77b4" stroke-width="2"/><text x="98" y="455" fill="#222">x = 7, 8</text>
+<circle cx="399" cy="451" r="4" fill="#2ca02c"/><line x1="391" y1="451" x2="407" y2="451" stroke="#2ca02c" stroke-width="2"/><text x="413" y="455" fill="#222">x = 9 to 13</text>
+<circle cx="84" cy="469" r="4" fill="#ff7f0e"/><line x1="76" y1="469" x2="92" y2="469" stroke="#ff7f0e" stroke-width="2"/><text x="98" y="473" fill="#222">x = 14 to 17</text>
+</svg>

@@ -20,3 +20,27 @@ Primes counted by the sieve up to 10^8; li(x) by Ramanujan's series.
 | bounds | smallest (pi(p) - 1) ln p / p over primes p >= 19 | 1.045022844 at p = 29 (bound 1) |
 | bounds | smallest li(p) - pi(p) over all primes | 0.045164 at p = 2 (bound 0) |
 | bounds | largest (li(p) - pi(p) + 1) / (sqrt(p) ln p / (8 pi)) over primes p > 2657 | 0.979675 at p = 2659 (bound 1) |
+| pseudoprimes | x = 10 | 4 primes, 0 pseudoprimes, 0 strong, 0 Carmichael |
+| pseudoprimes | x = 100 | 25 primes, 0 pseudoprimes, 0 strong, 0 Carmichael |
+| pseudoprimes | x = 1000 | 168 primes, 3 pseudoprimes, 0 strong, 1 Carmichael |
+| pseudoprimes | x = 10000 | 1229 primes, 22 pseudoprimes, 5 strong, 7 Carmichael |
+| pseudoprimes | x = 100000 | 9592 primes, 78 pseudoprimes, 16 strong, 16 Carmichael |
+| pseudoprimes | x = 1000000 | 78498 primes, 245 pseudoprimes, 46 strong, 43 Carmichael |
+| pseudoprimes | x = 10000000 | 664579 primes, 750 pseudoprimes, 162 strong, 105 Carmichael |
+| liars | n = 15 | 2 liars, a quarter of phi(n) = 8 |
+| liars | n = 91 | 18 liars, a quarter of phi(n) = 72 |
+| liars | n = 703 | 162 liars, a quarter of phi(n) = 648 |
+| liars | n = 1891 | 450 liars, a quarter of phi(n) = 1800 |
+| strong-bases | first 1 prime bases | smallest composite that passes 2047 |
+| strong-bases | first 2 prime bases | smallest composite that passes 1373653 |
+| strong-bases | first 3 prime bases | smallest composite that passes 25326001 |
+| crt-grid | residues modulo 7 and 9 | 63 of 63 places filled, once each |
+| crt-share | moduli 12 and 6 | 12 of 72 systems solvable, gcd 6 |
+| crt-share | moduli 12 and 7 | 84 of 84 systems solvable, gcd 1 |
+| crt-share | moduli 12 and 8 | 24 of 96 systems solvable, gcd 4 |
+| crt-share | moduli 12 and 9 | 36 of 108 systems solvable, gcd 3 |
+| crt-share | moduli 12 and 12 | 12 of 144 systems solvable, gcd 12 |
+| crt-share | moduli 12 and 18 | 36 of 216 systems solvable, gcd 6 |
+| crt-share | moduli 12 and 24 | 24 of 288 systems solvable, gcd 12 |
+| crt-share | moduli 12 and 30 | 60 of 360 systems solvable, gcd 6 |
+| crt-share | moduli 12 and 36 | 36 of 432 systems solvable, gcd 12 |
