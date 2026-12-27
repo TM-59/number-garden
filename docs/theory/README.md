@@ -13,6 +13,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 2. [Fermat's little theorem and the Miller–Rabin test](02-miller-rabin.md) — pseudoprimes, the number of liars, a primality test that is exact for 64-bit numbers
 3. [The Chinese remainder theorem](03-chinese-remainder.md) — coprime moduli, moduli with a common factor
 4. [Quadratic reciprocity](04-reciprocity.md) — squares modulo a prime, the law, the Jacobi symbol
+5. [Finite fields](05-finite-fields.md) — a field for every prime power, primitive elements, the Frobenius map
 
 ## How the pieces depend on each other
 
@@ -29,6 +30,9 @@ flowchart TD
     S10 --> S11["S11 (p/q)(q/p) = -1 only when p and q are both 3 mod 4"]
     S11 --> S12["S12 the Jacobi symbol by the law, without factoring"]
     S08 --> S12
+    S05 --> S13["S13 polynomials modulo an irreducible one: a field with p^n elements"]
+    S13 --> S14["S14 the non-zero elements are the powers of one"]
+    S14 --> S15["S15 x^(p^d) = x cuts out the subfields"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -47,6 +51,9 @@ flowchart TD
 | S10 | $(a/p) \equiv a^{(p-1)/2} \pmod p$, and half of the non-zero residues are squares | [4](04-reciprocity.md) | `figures/squares.svg` | `src/reciprocity.c#legendre` | `tests/test_reciprocity.c#test_euler_criterion` |
 | S11 | $(p/q)(q/p) = (-1)^{(p-1)(q-1)/4}$ for odd primes, with the supplements for $-1$ and 2 | [4](04-reciprocity.md) | `figures/reciprocity.svg` | `src/reciprocity.c#legendre` | `tests/test_reciprocity.c#test_law_of_quadratic_reciprocity`, `tests/test_reciprocity.c#test_supplementary_laws` |
 | S12 | The Jacobi symbol follows the same laws; it is 1 for $\varphi(n)/2$ residues, of which only $\varphi(n)/2^r$ are squares | [4](04-reciprocity.md) | `figures/jacobi-share.svg` | `src/reciprocity.c#jacobi` | `tests/test_reciprocity.c#test_jacobi_symbol`, `tests/test_reciprocity.c#test_symbol_one_does_not_mean_square`, `tests/test_reciprocity.c#test_large_numbers` |
+| S13 | Polynomials modulo an irreducible one of degree $n$ form a field with $p^n$ elements; there are $\frac1n\sum_{d \mid n}\mu(d)p^{n/d}$ such monic polynomials | [5](05-finite-fields.md) | `figures/irreducible.svg` | `src/field.c#poly_irreducible`, `src/field.c#gf_init`, `src/field.c#gf_add`, `src/field.c#gf_mul` | `tests/test_field.c#test_number_of_irreducible_polynomials`, `tests/test_field.c#test_field_axioms`, `tests/test_field.c#test_the_field_of_aes` |
+| S14 | The non-zero elements of a finite field are the powers of a primitive element; $\varphi(d)$ elements have order $d$ | [5](05-finite-fields.md) | `figures/field-powers.svg` | `src/field.c#gf_order`, `src/field.c#gf_primitive` | `tests/test_field.c#test_primitive_element_generates_the_field`, `tests/test_field.c#test_number_of_elements_of_each_order` |
+| S15 | $(a+b)^p = a^p + b^p$, and $x^{p^d} = x$ has $p^{\gcd(d,n)}$ solutions in the field with $p^n$ elements | [5](05-finite-fields.md) | `figures/frobenius.svg` | `src/field.c#gf_pow` | `tests/test_field.c#test_frobenius_map_and_subfields` |
 
 ## Checks and tolerances
 
@@ -77,6 +84,12 @@ The sieve runs once up to $x = 10^8$. The tabulated values are written out in `t
 | `test_jacobi_symbol` | $(a/n)$ for odd $n < 1000$, $0 \le a < 2n$, against the product of Legendre symbols | exact |
 | `test_symbol_one_does_not_mean_square` | squares and residues with symbol 1 for odd $n < 1000$ against $\varphi(n)/2^r$ and $\varphi(n)/2$ | exact |
 | `test_large_numbers` | the law against Euler's criterion for 20 000 numbers modulo $2^{64} - 59$ | exact |
+| `test_number_of_irreducible_polynomials` | counts for $p \le 11$, $p^n < 5000$ against Gauss's formula | exact |
+| `test_field_axioms` | the axioms for all triples in 15 fields with up to 32 elements | exact |
+| `test_the_field_of_aes` | polynomial and three products in the field with 256 elements against FIPS 197 | exact |
+| `test_primitive_element_generates_the_field` | the powers of the primitive element in every field below 5000 elements | exact, each element once |
+| `test_number_of_elements_of_each_order` | elements of every order in six fields against $\varphi(d)$ | exact |
+| `test_frobenius_map_and_subfields` | $(a+b)^p$ for all pairs and the solutions of $x^{p^d} = x$ in five fields | exact |
 
 ## Public functions that state no law
 
