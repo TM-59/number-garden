@@ -52,7 +52,7 @@ So no composite number passes for all bases, and Carmichael numbers lose their c
 
 ![Smallest number that passes](figures/strong-bases.svg)
 
-*Figure: $\log_{10}$ of the smallest odd composite number that passes for the first $k$ prime bases, as published (line), and as found here by search for $k \le 4$ (dots). The grey line is $2^{64}$.*
+*Figure: $\log_{10}$ of the smallest odd composite number that passes for the first $k$ prime bases, as published (line), and as found here by a search through all odd numbers for $k \le 3$ (dots). The grey line is $2^{64}$.*
 
 **Assumptions and where they break.** The bounds come from exhaustive computer searches, not from a formula. The published least counterexample for the first twelve primes, 318 665 857 834 031 151 167 461, is above $2^{64}$; beyond it the same bases can fail.
 
