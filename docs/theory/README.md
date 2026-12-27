@@ -10,6 +10,7 @@ Why the program is correct, from the repository alone: every theorem the code re
 ## Pages
 
 1. [The prime number theorem](01-prime-number-theorem.md) — counting primes with a sieve, the logarithmic integral, the ratio $\pi(x)/\mathrm{li}(x) \to 1$ and explicit bounds
+2. [Fermat's little theorem and the Miller–Rabin test](02-miller-rabin.md) — pseudoprimes, the number of liars, a primality test that is exact for 64-bit numbers
 
 ## How the pieces depend on each other
 
@@ -19,6 +20,8 @@ flowchart TD
     S02["S02 li(x) by Ramanujan's series"] --> S03
     S01 --> S04["S04 explicit bounds at every prime up to 10^8"]
     S02 --> S04
+    S05["S05 Fermat: a^(p-1) = 1 mod p"] --> S06["S06 the strong test: at most 1/4 of the bases lie"]
+    S06 --> S07["S07 a few fixed bases decide every 64-bit number"]
 ```
 
 ## Coverage: statement → page → figure → code → test
@@ -29,6 +32,9 @@ flowchart TD
 | S02 | $\mathrm{li}(x) = \gamma + \ln\ln x + \sqrt{x}\sum_{n \ge 1} \frac{(-1)^{n-1} (\ln x)^n}{n!\, 2^{n-1}} \sum_{k=0}^{\lfloor (n-1)/2 \rfloor} \frac{1}{2k+1}$ for $x > 1$ (Ramanujan); $\mathrm{li}$ vanishes at Soldner's constant $\mu = 1.4513692\ldots$ | [1](01-prime-number-theorem.md) | `figures/li.svg` | `src/primes.c#logarithmic_integral` | `tests/test_primes.c#test_logarithmic_integral` |
 | S03 | Prime number theorem: $\pi(x) \sim \mathrm{li}(x) \sim x/\ln x$; on the powers of ten $\lvert 1 - \pi(x)/\mathrm{li}(x) \rvert$ falls at every step, to $1.3 \times 10^{-4}$ at $x = 10^8$, while $\pi(x)\ln x / x$ is still about 6 % above 1 | [1](01-prime-number-theorem.md) | `figures/ratio.svg` | `src/primes.c#prime_count`, `src/primes.c#logarithmic_integral` | `tests/test_primes.c#test_ratio_approaches_one` |
 | S04 | Explicit bounds: $x/\ln x < \pi(x)$ for $x \ge 17$ and $\pi(x) < 1.25506\, x/\ln x$ for $x > 1$ (Rosser and Schoenfeld); $\pi(x) < \mathrm{li}(x)$ and, for $x \ge 2657$, $\mathrm{li}(x) - \pi(x) < \sqrt{x}\ln x / (8\pi)$ (Schoenfeld, under the Riemann hypothesis), all checked for every real $x \le 10^8$ | [1](01-prime-number-theorem.md) | `figures/bounds.svg` | `src/primes.c#next_prime`, `src/primes.c#prime_count`, `src/primes.c#logarithmic_integral` | `tests/test_primes.c#test_explicit_bounds` |
+| S05 | $a^{p-1} \equiv 1 \pmod p$ for prime $p \nmid a$; pseudoprimes and Carmichael numbers show that the converse fails | [2](02-miller-rabin.md) | `figures/pseudoprimes.svg` | `src/miller.c#mod_mul`, `src/miller.c#mod_pow`, `src/miller.c#fermat_passes`, `src/miller.c#is_carmichael` | `tests/test_miller.c#test_modular_arithmetic`, `tests/test_miller.c#test_fermat_little_theorem`, `tests/test_miller.c#test_fermat_pseudoprimes_and_carmichael_numbers` |
+| S06 | The number of bases for which an odd composite $n$ passes the strong test is given by Monier's formula and is at most $\varphi(n)/4$ for $n \ne 9$ | [2](02-miller-rabin.md) | `figures/liars.svg` | `src/miller.c#miller_rabin_passes`, `src/miller.c#strong_liars` | `tests/test_miller.c#test_number_of_strong_liars`, `tests/test_miller.c#test_miller_rabin_catches_carmichael_numbers` |
+| S07 | The bases 2, 3, 5, 7 decide every $n < 3\,215\,031\,751$, the first twelve primes every $n < 2^{64}$ | [2](02-miller-rabin.md) | `figures/strong-bases.svg` | `src/miller.c#miller_rabin` | `tests/test_miller.c#test_miller_rabin_agrees_with_the_sieve`, `tests/test_miller.c#test_miller_rabin_beyond_the_sieve` |
 
 ## Checks and tolerances
 
@@ -40,6 +46,13 @@ The sieve runs once up to $x = 10^8$. The tabulated values are written out in `t
 | `test_logarithmic_integral` | $\mathrm{li}(x)$ against the quadrature at $x = 2, 10, 100, \dots, 10^8$; $\mathrm{li}(\mu)$ against 0; $\mathrm{li}(x) - \pi(x)$ at the powers of ten against the tabulated 2, 5, 10, 17, 38, 130, 339, 754 | $1 \times 10^{-10}$ (relative); $1 \times 10^{-12}$ (absolute); within 0.5 |
 | `test_ratio_approaches_one` | $\lvert 1 - \pi(x)/\mathrm{li}(x) \rvert$ at $x = 10, \dots, 10^8$ falls at every step; that distance at $x = 10^8$; $\pi(x)\ln x / x$ falls at every step from $x = 10^3$ and is above 1 | strictly; $\le 2 \times 10^{-4}$; strictly |
 | `test_explicit_bounds` | at every prime $p \le 10^8$, the bounds of S04 at the ends of the interval between consecutive primes where they are tightest | strict inequalities |
+| `test_modular_arithmetic` | 20 000 random products modulo numbers up to $2^{64}$ against the distributive law; powers against repeated products for moduli below 200 | exact |
+| `test_fermat_little_theorem` | $a^{p-1}$ against 1 for all $1 \le a < p < 3000$ | exact |
+| `test_fermat_pseudoprimes_and_carmichael_numbers` | counts below $10^3, \dots, 10^7$ against OEIS A055550, A055552, A055553; the first 16 Carmichael numbers | exact |
+| `test_miller_rabin_catches_carmichael_numbers` | the 16 Carmichael numbers below $10^5$ are found composite; share of liars | exact; $\le 1/4$ |
+| `test_number_of_strong_liars` | liars of every odd composite $n < 3000$ against Monier's formula and $\varphi(n)/4$ | exact; $n = 9$ alone may exceed the bound |
+| `test_miller_rabin_agrees_with_the_sieve` | the test against the sieve for $0 \le n \le 10^7$ | exact |
+| `test_miller_rabin_beyond_the_sieve` | known pseudoprimes to 4 and 9 bases, $2^{61} - 1$, $2^{64} - 59$ and the numbers above it | exact |
 
 ## Public functions that state no law
 
