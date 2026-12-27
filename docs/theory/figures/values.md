@@ -57,3 +57,22 @@ Primes counted by the sieve up to 10^8; li(x) by Ramanujan's series.
 | jacobi-share | n = 11 | 5 residues with symbol 1, 5 of them squares |
 | jacobi-share | n = 15 | 4 residues with symbol 1, 2 of them squares |
 | jacobi-share | n = 105 | 24 residues with symbol 1, 6 of them squares |
+| irreducible | p = 2, n = 13 | 630 of 8192 polynomials, formula 630 |
+| irreducible | p = 2, n = 14 | 1161 of 16384 polynomials, formula 1161 |
+| irreducible | p = 3, n = 8 | 810 of 6561 polynomials, formula 810 |
+| irreducible | p = 3, n = 9 | 2184 of 19683 polynomials, formula 2184 |
+| irreducible | p = 5, n = 5 | 624 of 3125 polynomials, formula 624 |
+| irreducible | p = 5, n = 6 | 2580 of 15625 polynomials, formula 2580 |
+| field-powers | 256 elements | primitive element 3 of order 255; its 17th power 225 of order 15 |
+| frobenius | 4096 elements, d = 1 | 2 solutions |
+| frobenius | 4096 elements, d = 2 | 4 solutions |
+| frobenius | 4096 elements, d = 3 | 8 solutions |
+| frobenius | 4096 elements, d = 4 | 16 solutions |
+| frobenius | 4096 elements, d = 5 | 2 solutions |
+| frobenius | 4096 elements, d = 6 | 64 solutions |
+| frobenius | 4096 elements, d = 7 | 2 solutions |
+| frobenius | 4096 elements, d = 8 | 16 solutions |
+| frobenius | 4096 elements, d = 9 | 8 solutions |
+| frobenius | 4096 elements, d = 10 | 4 solutions |
+| frobenius | 4096 elements, d = 11 | 2 solutions |
+| frobenius | 4096 elements, d = 12 | 4096 solutions |

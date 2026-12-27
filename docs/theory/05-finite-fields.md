@@ -30,7 +30,7 @@ For every divisor $d$ of $q - 1$ there are $\varphi(d)$ elements of order $d$, s
 
 ![Powers of a primitive element](figures/field-powers.svg)
 
-*Figure: the powers $g^k$ of the smallest primitive element of the field with 256 elements, written as numbers, against $k$ (blue): each number from 1 to 255 appears once, in an order that looks random. The powers of an element of order 51 (red) repeat after 51 steps.*
+*Figure: the powers $g^k$ of the smallest primitive element of the field with 256 elements, written as numbers, against $k$ (blue): each number from 1 to 255 appears once, in an order that looks random. The powers of an element of order 15 (red) repeat after 15 steps and stay in 15 rows: with 0 they are the subfield with 16 elements of S15.*
 
 **Assumptions and where they break.** Finite field. The numbers prime to $m$ modulo a composite $m$ need not be cyclic: modulo 8 every one of them has the square 1.
 

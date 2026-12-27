@@ -14,5 +14,6 @@ const char *fig_path(const char *name);
 int figs_miller(void);
 int figs_crt(void);
 int figs_reciprocity(void);
+int figs_field(void);
 
 #endif

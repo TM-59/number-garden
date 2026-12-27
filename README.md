@@ -75,6 +75,20 @@ Whether $p$ is a square modulo $q$ and whether $q$ is a square modulo $p$ have t
 | Jacobi symbol against the product of Legendre symbols, odd $n < 1000$ | 500 000 symbols, 0 wrong |
 | Jacobi symbol against Euler's criterion modulo $2^{64} - 59$ | 20 000 of 20 000 equal |
 
+### Finite fields
+
+There is a field with $q$ elements for every prime power $q = p^n$: polynomials modulo an irreducible one. Its non-zero elements are the powers of a single one ([src/field.c](src/field.c), theory in [docs/theory/05-finite-fields.md](docs/theory/05-finite-fields.md)).
+
+![Powers in the field with 256 elements](docs/theory/figures/field-powers.svg)
+
+| Check (all exact) | Measured |
+|---|---|
+| The powers of the primitive element are all non-zero elements, every field below 5000 elements | 711 of 711 fields, 1 598 902 elements |
+| Irreducible polynomials against Gauss's formula, $p \le 11$, $p^n < 5000$ | 31 of 31 counts equal |
+| Field axioms in 15 fields with up to 32 elements | 89 280 triples, 0 violations |
+| $\varphi(d)$ elements of every order $d$, six fields | equal |
+| Field with 256 elements | polynomial and products of the AES standard |
+
 ## Running
 
 ```sh
@@ -89,7 +103,7 @@ Needs a C11 compiler and `make`; the handbook check needs Python 3 (standard lib
 
 ## Planned models
 
-Algebra and number theory: Finite fields GF(p^n), Group actions and Burnside's lemma, Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
+Algebra and number theory: Group actions and Burnside's lemma, Elliptic curves over finite fields and Hasse's bound, RSA correctness, Continued fractions and Pell's equation.
 
 ## License
 
