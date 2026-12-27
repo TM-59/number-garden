@@ -34,3 +34,13 @@ Primes counted by the sieve up to 10^8; li(x) by Ramanujan's series.
 | strong-bases | first 1 prime bases | smallest composite that passes 2047 |
 | strong-bases | first 2 prime bases | smallest composite that passes 1373653 |
 | strong-bases | first 3 prime bases | smallest composite that passes 25326001 |
+| crt-grid | residues modulo 7 and 9 | 63 of 63 places filled, once each |
+| crt-share | moduli 12 and 6 | 12 of 72 systems solvable, gcd 6 |
+| crt-share | moduli 12 and 7 | 84 of 84 systems solvable, gcd 1 |
+| crt-share | moduli 12 and 8 | 24 of 96 systems solvable, gcd 4 |
+| crt-share | moduli 12 and 9 | 36 of 108 systems solvable, gcd 3 |
+| crt-share | moduli 12 and 12 | 12 of 144 systems solvable, gcd 12 |
+| crt-share | moduli 12 and 18 | 36 of 216 systems solvable, gcd 6 |
+| crt-share | moduli 12 and 24 | 24 of 288 systems solvable, gcd 12 |
+| crt-share | moduli 12 and 30 | 60 of 360 systems solvable, gcd 6 |
+| crt-share | moduli 12 and 36 | 36 of 432 systems solvable, gcd 12 |

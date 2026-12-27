@@ -12,5 +12,6 @@ const char *fig_path(const char *name);
 
 /* One generator per model; each returns 0 on success. */
 int figs_miller(void);
+int figs_crt(void);
 
 #endif

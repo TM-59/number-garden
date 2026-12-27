@@ -12,7 +12,7 @@ has exactly one solution $0 \le x < M$. In other words $\mathbb{Z}/M \cong \math
 
 ![Remainders of 0 to 62 by 7 and 9](figures/crt-grid.svg)
 
-*Figure: the points $(x \bmod 7, x \bmod 9)$ for $x = 0, \dots, 62$ fill the 63 places of the grid once each. The line follows $x$ from 0 to 20: one step to the right and up, back to 0 at the edges.*
+*Figure: the points $(x \bmod 7, x \bmod 9)$ for $x = 0, \dots, 62$ fill the 63 places of the grid once each. The coloured lines follow $x$ from 0 to 17: one step to the right and up each time, back to 0 at the edges.*
 
 **Assumptions and where they break.** The moduli must be coprime in pairs; S09 says what happens otherwise.
 
